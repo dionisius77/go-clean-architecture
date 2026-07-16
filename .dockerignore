@@ -1,0 +1,9 @@
+# ignore local generated protobufs so they don't overwrite container-generated ones
+lib/proto/grpcpb/
+lib/proto/auth-options/*.pb.go
+
+# ignore heavy local development assets
+**/__debug_bin*
+.git/
+.vscode/
+.zed/

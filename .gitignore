@@ -1,0 +1,88 @@
+# Exlude Local Config
+.claude
+
+# Build and dependency files
+**/bin/
+**/dist/
+**/vendor/
+*.pem
+
+# Protobuf generated files (gRPC and Go)
+**/*.pb.go
+**/*_pb2.py
+**/*_pb2.pyi
+**/*_grpc.pb.go
+**/*_pb.validate.go
+
+# gRPC Gateway generated files
+**/*.gw.pb.go
+**/*_pb.gw.go
+**/*.<pb.gw.go
+
+# Swagger/OpenAPI generated files
+**/*.swagger.json
+**/*.swagger.yaml
+**/swagger/*.json
+**/swagger/*.yaml
+
+# Generated service handlers (GRST)
+**/handler/grst/github.com/**
+**/handler/grst/**/*.pb.go
+**/handler/grst/**/*.pb.validate.go
+
+# Generated protobuf library files
+lib/proto/**/*.pb.go
+lib/proto/**/*_pb2.py
+lib/proto/**/*_pb2.pyi
+lib/proto/**/*_grpc.pb.go
+lib/proto/**/*_pb.validate.go
+lib/proto/**/*.gw.pb.go
+
+# Explicitly ignore all generated files in grpcpb directory
+lib/proto/grpcpb/
+lib/proto/grpcpb/*
+
+lib/sdk/fcm/stc-fcm.json
+
+# Template and generated service files
+services/_template/**/swagger/
+**/handler/grst/github.com/
+
+doc
+# Temporary files from proto generation
+*.proto-temp
+*.proto.bak
+
+# IDE and editor files
+.idea/
+*.swp
+*.swo
+*~
+# Zed editor
+.zed/
+*.zed
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Go specific
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+coverage.out
+coverage.html
+
+# Go debugger binaries
+**/__debug_bin*
+
+# Air hot-reload binaries
+**/tmp/
+
+# Local tools binaries
+/lib/tools/nplus1lint/nplus1lint
+/nplus1lint

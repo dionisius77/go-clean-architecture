@@ -1,0 +1,7 @@
+*.go
+*.mod
+*.sum
+
+**/swagger-ui/**
+third_party/**
+services/_template/**

@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+package auth_options;
+
+option go_package = "go-clean-architecture/lib/proto/auth-options;auth_options";
+
+import "google/protobuf/descriptor.proto";
+
+extend google.protobuf.MethodOptions {
+  Auth auth = 50001;
+}
+
+message Auth {
+  bool            auth_required = 1;
+  repeated string roles         = 2;
+  repeated string permissions   = 3;
+  repeated string modules       = 4;
+}

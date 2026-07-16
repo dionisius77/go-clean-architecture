@@ -1,0 +1,11 @@
+go 1.26
+
+use (
+	./lib/db
+	./lib/helper
+	./lib/logger
+	./lib/proto
+	./lib/sdk
+	./lib/tools
+	./services/_template
+)

@@ -1,0 +1,84 @@
+#!/usr/bin/env bash
+# set -euo pipefail
+
+# echo "Running pre-push checks: make fmt-check"
+
+set -euo pipefail
+
+log() {
+  echo "[pre-push] $*"
+}
+
+log "Starting pre-push checks"
+log "Detecting changed services for proto generation"
+
+if git rev-parse --abbrev-ref --symbolic-full-name '@{upstream}' >/dev/null 2>&1; then
+  UPSTREAM="$(git rev-parse --abbrev-ref --symbolic-full-name '@{upstream}')"
+  BASE="$(git merge-base HEAD "$UPSTREAM")"
+  RANGE="$BASE..HEAD"
+  log "Using upstream range: $RANGE (upstream: $UPSTREAM)"
+else
+  RANGE="HEAD~1..HEAD"
+  log "No upstream branch found, using fallback range: $RANGE"
+fi
+
+CHANGED_FILES="$(git diff --name-only "$RANGE" || true)"
+
+SERVICES_TO_PROTO="$(echo "$CHANGED_FILES" |
+  grep -E '^services/[^/]+/(contract|handler|app)/' |
+  cut -d/ -f2 |
+  sort -u |
+  grep -v '^_' || true)"
+
+if [ -n "$SERVICES_TO_PROTO" ]; then
+  log "Changed service(s) requiring protov2:"
+  while IFS= read -r service; do
+    [ -z "$service" ] && continue
+    log " - $service"
+  done <<<"$SERVICES_TO_PROTO"
+
+  while IFS= read -r service; do
+    [ -z "$service" ] && continue
+    log "Running: make protov2-lint SERVICE=$service"
+    make protov2-lint SERVICE="$service"
+    log "Completed: make protov2-lint SERVICE=$service"
+  done <<<"$SERVICES_TO_PROTO"
+else
+  log "No changes in services/<service>/{contract,handler,app}; skipping protov2-lint"
+fi
+
+SERVICES_CHANGED="$(echo "$CHANGED_FILES" |
+  grep -E '^services/[^/]+/' |
+  cut -d/ -f2 |
+  grep -v '^_' |
+  sort -u || true)"
+
+if [ -n "$SERVICES_CHANGED" ]; then
+  log "Changed service(s) for nplus1lint:"
+  while IFS= read -r service; do
+    [ -z "$service" ] && continue
+    log " - $service"
+  done <<<"$SERVICES_CHANGED"
+
+  while IFS= read -r service; do
+    [ -z "$service" ] && continue
+    log "Running: make lint SERVICE=$service"
+    make lint SERVICE="$service"
+    log "Completed: make lint SERVICE=$service"
+  done <<<"$SERVICES_CHANGED"
+
+  while IFS= read -r service; do
+    [ -z "$service" ] && continue
+    log "Running: make lint-nplus1 SERVICE=$service"
+    make lint-nplus1 SERVICE="$service"
+    log "Completed: make lint-nplus1 SERVICE=$service"
+  done <<<"$SERVICES_CHANGED"
+else
+  log "No service changes detected; skipping nplus1lint"
+fi
+
+log "Running: make fmt-check"
+make fmt-check
+log "Completed: make fmt-check"
+
+log "All pre-push checks passed"

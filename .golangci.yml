@@ -1,0 +1,31 @@
+run:
+  timeout: 5m
+  tests: true
+
+linters:
+  enable:
+    - errcheck
+    - govet
+    - ineffassign
+    - revive
+    - staticcheck
+    - unused
+
+linters-settings:
+  revive:
+    ignore-generated-header: true
+    severity: warning
+
+issues:
+  max-issues-per-linter: 0
+  max-same-issues: 0
+  exclude-dirs:
+    - services/_template
+    - third_party
+    - .git
+    - .github
+    - docs
+  exclude-rules:
+    - linters:
+        - staticcheck
+      text: "grpc.WithInsecure is deprecated"

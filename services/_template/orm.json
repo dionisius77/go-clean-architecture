@@ -1,0 +1,11 @@
+{
+  "root": ".",
+  "models_dir": "postgres/models",
+  "migrations_dir": "postgres/migrations",
+  "schemas_dir": "postgres/schemas",
+  "snapshot_path": "postgres/schemas/current.snapshot.json",
+  "schema_name": "public",
+  "driver": "postgres",
+  "dsn": "host=172.21.0.18 port=5432 dbname=dorm user=postgres password=z5hkXgWoTYWvH2QR sslmode=disable timezone=Asia%2FJakarta search_path=public",
+  "config_file": "orm.json"
+}

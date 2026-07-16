@@ -1,0 +1,10 @@
+version: 1
+lang: go
+name: __SERVICE__
+category: backend
+contract:
+  config:
+    output-grst: handler/grst/
+    dir: contract
+  proto-files:
+    - contract/__PROTO_FILE__

@@ -1,0 +1,57 @@
+syntax = "proto3";
+package __SERVICE_SNAKE__;
+
+import "google/api/annotations.proto";
+import "google/api/field_behavior.proto";
+import "validate/validate.proto";
+
+import "auth-options/auth-options.proto";
+import "protoc-gen-openapiv2/options/annotations.proto";
+
+option go_package = "go-clean-architecture/lib/proto/grpcpb;grpcpb";
+
+option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_swagger) = {
+  info: {
+    title: "__SERVICE_PASCAL__ API"
+    version: "1.0"
+  };
+  base_path: "/__SERVICE__";
+  security_definitions: {
+    security: {
+      key: "BearerAuth";
+      value: {
+        type: TYPE_API_KEY;
+        name: "Authorization";
+        in: IN_HEADER;
+      }
+    }
+  };
+  security: {
+    security_requirement: {
+      key: "BearerAuth";
+      value: {}
+    }
+  };
+};
+
+service __SERVICE_PASCAL__ServiceV1 {
+  rpc HealthCheck(__SERVICE_PASCAL__HealthCheckRequest) returns (__SERVICE_PASCAL__HealthCheckResponse) {
+    option (google.api.http) = {
+      get: "/v1/health"
+    };
+    option (auth_options.auth) = {auth_required: true, permissions: ["user:view"]};
+  }
+}
+
+message __SERVICE_PASCAL__HealthCheckRequest {
+  string source = 1 [
+    json_name = "source",
+    (google.api.field_behavior) = REQUIRED,
+    (validate.rules).string = {min_len: 1}
+  ];
+}
+
+message __SERVICE_PASCAL__HealthCheckResponse {
+  string status = 1 [json_name = "status"];
+  string message = 2 [json_name = "message"];
+}
